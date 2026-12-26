@@ -1,0 +1,193 @@
+<!-- <!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Dashboard Panitia PPDB</title>
+  <link rel="icon" href="logo.webp" type="image/webp">
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+  <section id="login">
+    <form id="fLogin" class="card" autocomplete="off">
+      <img src="logo.webp" alt="" width="72" height="72">
+      <h1>Dashboard Panitia PPDB</h1>
+      <p>Pesantren Kreatif Sukamakmur</p>
+      <label>Kunci admin
+        <input id="kunci" type="password" required autocomplete="current-password"></label>
+      <button class="btn" id="btnMasuk">Masuk</button>
+      <p class="err" id="errLogin" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <header class="bar">
+      <div class="brand"><img src="logo.webp" alt="" width="32" height="32"><b>PPDB Sukamakmur</b><span class="muted"
+          id="upd"></span></div>
+      <div class="acts">
+        <button class="btn ghost sm" id="btnReload">Muat ulang</button>
+        <button class="btn ghost sm" id="btnCsv">Ekspor CSV</button>
+        <button class="btn ghost sm" id="btnKeluar">Keluar</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="kpis" id="kpis"></section>
+
+      <section class="grid">
+        <article class="panel span2">
+          <h3>Pendaftar 14 hari terakhir</h3>
+          <div id="chTren" class="tren"></div>
+        </article>
+        <article class="panel">
+          <h3>Status pendaftaran</h3>
+          <div id="chStatus"></div>
+        </article>
+        <article class="panel">
+          <h3>Kelengkapan berkas</h3>
+          <div id="chBerkas"></div>
+        </article>
+        <article class="panel">
+          <h3>Penghasilan orang tua</h3>
+          <div id="chGaji"></div>
+        </article>
+        <article class="panel">
+          <h3>Hafalan Al-Qur'an (juz)</h3>
+          <div id="chJuz"></div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="tools">
+          <input id="q" type="search" placeholder="Cari nama, nomor, sekolah, WA…" aria-label="Cari">
+          <select id="fStatus" aria-label="Filter status">
+            <option value="">Semua status</option>
+          </select>
+          <select id="fBerkas" aria-label="Filter berkas">
+            <option value="">Semua berkas</option>
+            <option value="lengkap">Berkas lengkap</option>
+            <option value="kurang">Berkas belum lengkap</option>
+          </select>
+          <span class="muted" id="jml"></span>
+        </div>
+        <div class="scroll">
+          <table id="tbl">
+            <thead>
+              <tr>
+                <th data-s="no">No</th>
+                <th data-s="nama">Nama</th>
+                <th data-s="sekolah">Sekolah asal</th>
+                <th>WhatsApp</th>
+                <th data-s="waktu">Waktu daftar</th>
+                <th>Berkas</th>
+                <th data-s="status">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tb"></tbody>
+          </table>
+        </div>
+        <div class="pager"><button class="btn ghost sm" id="pv">Sebelumnya</button><span id="pg"></span><button
+            class="btn ghost sm" id="nx">Berikutnya</button></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="veil" hidden></div>
+  <aside id="drawer" hidden aria-label="Detail pendaftar">
+    <button class="x" id="xDrawer" aria-label="Tutup">×</button>
+    <div id="dBody"></div>
+  </aside>
+
+  <script src="admin.js"></script>
+</body>
+
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dashboard Panitia PPDB</title>
+<link rel="icon" href="logo.webp" type="image/webp">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<section id="login">
+  <form id="fLogin" class="card" autocomplete="off">
+    <img src="logo.webp" alt="" width="72" height="72">
+    <h1>Dashboard Panitia PPDB</h1>
+    <p>Pesantren Kreatif Sukamakmur</p>
+    <label>Kunci admin
+      <input id="kunci" type="password" required autocomplete="current-password"></label>
+    <button class="btn" id="btnMasuk">Masuk</button>
+    <p class="err" id="errLogin" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="bar">
+    <div class="brand"><img src="logo.webp" alt="" width="32" height="32"><b>PPDB Sukamakmur</b><span class="muted" id="upd"></span></div>
+    <div class="acts">
+      <button class="btn ghost sm" id="btnReload">Muat ulang</button>
+      <button class="btn ghost sm" id="btnCsv">Ekspor CSV</button>
+      <button class="btn ghost sm" id="btnKeluar">Keluar</button>
+    </div>
+  </header>
+
+  <section class="hero"><div>
+    <img src="logo.webp" alt="" width="72" height="72">
+    <span><p class="badge">Panel Panitia</p><h1>Dashboard Penerimaan Santri</h1><p class="muted">Seluruh data pendaftar dan berkas Google Drive dalam satu layar.</p></span>
+  </div></section>
+
+  <main>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="grid">
+      <article class="panel span2"><h3>Pendaftar 14 hari terakhir</h3><div id="chTren" class="tren"></div></article>
+      <article class="panel"><h3>Status pendaftaran</h3><div id="chStatus"></div></article>
+      <article class="panel"><h3>Kelengkapan berkas</h3><div id="chBerkas"></div></article>
+      <article class="panel"><h3>Penghasilan orang tua</h3><div id="chGaji"></div></article>
+      <article class="panel"><h3>Hafalan Al-Qur'an (juz)</h3><div id="chJuz"></div></article>
+    </section>
+
+    <section class="panel">
+      <div class="tools">
+        <input id="q" type="search" placeholder="Cari nama, nomor, sekolah, WA…" aria-label="Cari">
+        <select id="fStatus" aria-label="Filter status"><option value="">Semua status</option></select>
+        <select id="fBerkas" aria-label="Filter berkas">
+          <option value="">Semua berkas</option><option value="lengkap">Berkas lengkap</option><option value="kurang">Berkas belum lengkap</option>
+        </select>
+        <button class="btn ghost sm" id="btnMode" type="button">Tampilan: Lengkap</button>
+        <span class="muted" id="jml"></span>
+      </div>
+      <div class="scroll">
+        <table id="tbl">
+          <thead><tr>
+            <th data-s="no">No</th><th data-s="nama">Nama</th><th data-s="sekolah">Sekolah asal</th>
+            <th>WhatsApp</th><th data-s="waktu">Waktu daftar</th><th>Berkas</th><th data-s="status">Status</th>
+          </tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+      <div class="pager"><button class="btn ghost sm" id="pv">Sebelumnya</button><span id="pg"></span><button class="btn ghost sm" id="nx">Berikutnya</button></div>
+    </section>
+  </main>
+</div>
+
+<div id="veil" hidden></div>
+<aside id="drawer" hidden aria-label="Detail pendaftar">
+  <button class="x" id="xDrawer" aria-label="Tutup">×</button>
+  <div id="dBody"></div>
+</aside>
+
+<script src="admin.js"></script>
+</body>
+</html>
